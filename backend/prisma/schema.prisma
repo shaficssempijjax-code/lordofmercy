@@ -1,0 +1,229 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id        String   @id @default(uuid())
+  email     String   @unique
+  password  String
+  name      String
+  role      UserRole @default(ADMIN)
+  isActive  Boolean  @default(true)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@map("users")
+}
+
+model SchoolInfo {
+  id          String   @id @default(uuid())
+  name        String
+  motto       String
+  description String?
+  logo        String?
+  favicon     String?
+  
+  // Contact Information
+  address     String
+  city        String
+  country     String   @default("Uganda")
+  phone1      String
+  phone2      String?
+  email1      String
+  email2      String?
+  
+  // Social Media
+  facebook    String?
+  twitter     String?
+  instagram   String?
+  youtube     String?
+  
+  // Office Hours
+  weekdayHours String @default("Mon - Fri: 8:00 AM - 5:00 PM")
+  saturdayHours String @default("Sat: 9:00 AM - 1:00 PM")
+  
+  // Stats
+  studentsCount String @default("500+")
+  teachersCount String @default("30+")
+  yearsCount    String @default("15+")
+  passRate      String @default("98%")
+  
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  @@map("school_info")
+}
+
+model HeroSection {
+  id          String   @id @default(uuid())
+  title       String
+  subtitle    String
+  description String
+  backgroundImage String?
+  ctaPrimary  String   @default("Apply Now")
+  ctaSecondary String  @default("Learn More")
+  isActive    Boolean  @default(true)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  @@map("hero_sections")
+}
+
+model AboutSection {
+  id          String   @id @default(uuid())
+  title       String   @default("Our Foundation")
+  subtitle    String   @default("Building a strong foundation for tomorrow's leaders through faith and education.")
+  mission     String
+  vision      String
+  isActive    Boolean  @default(true)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  @@map("about_sections")
+}
+
+model Feature {
+  id          String   @id @default(uuid())
+  title       String
+  description String
+  icon        String   @default("star")
+  order       Int      @default(0)
+  isActive    Boolean  @default(true)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  @@map("features")
+}
+
+model Program {
+  id          String   @id @default(uuid())
+  title       String
+  subtitle    String
+  description String
+  features    String[] // Array of features
+  image       String?
+  order       Int      @default(0)
+  isActive    Boolean  @default(true)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  @@map("programs")
+}
+
+model GalleryImage {
+  id          String       @id @default(uuid())
+  title       String
+  category    GalleryCategory
+  image       String
+  order       Int          @default(0)
+  isActive    Boolean      @default(true)
+  createdAt   DateTime     @default(now())
+  updatedAt   DateTime     @updatedAt
+
+  @@map("gallery_images")
+}
+
+model Testimonial {
+  id          String   @id @default(uuid())
+  name        String
+  role        String   @default("Parent")
+  content     String
+  image       String?
+  rating      Int      @default(5)
+  isActive    Boolean  @default(true)
+  order       Int      @default(0)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  @@map("testimonials")
+}
+
+model Admission {
+  id          String   @id @default(uuid())
+  title       String   @default("Admissions Open")
+  subtitle    String   @default("Applications are now open for the 2025 academic year.")
+  steps       String[] // Array of steps
+  helpText    String   @default("Our admissions team is here to assist you with any questions.")
+  isActive    Boolean  @default(true)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  @@map("admissions")
+}
+
+model Application {
+  id          String   @id @default(uuid())
+  parentName  String
+  email       String
+  phone       String
+  childName   String
+  childAge    Int
+  grade       String
+  message     String?
+  status      ApplicationStatus @default(PENDING)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  @@map("applications")
+}
+
+model ContactMessage {
+  id          String   @id @default(uuid())
+  name        String
+  email       String
+  phone       String?
+  subject     String
+  message     String
+  isRead      Boolean  @default(false)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  @@map("contact_messages")
+}
+
+model NewsletterSubscriber {
+  id          String   @id @default(uuid())
+  email       String   @unique
+  isActive    Boolean  @default(true)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  @@map("newsletter_subscribers")
+}
+
+model PageContent {
+  id          String   @id @default(uuid())
+  page        String   @unique // home, about, programs, gallery, admissions, contact
+  content     String   @db.Text // JSON string of page content
+  isActive    Boolean  @default(true)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  @@map("page_contents")
+}
+
+enum UserRole {
+  SUPER_ADMIN
+  ADMIN
+}
+
+enum GalleryCategory {
+  CLASSROOM
+  STAFF
+  STEM
+  ARTS
+  ACTIVITIES
+  SPORTS
+}
+
+enum ApplicationStatus {
+  PENDING
+  REVIEWING
+  ACCEPTED
+  REJECTED
+}
